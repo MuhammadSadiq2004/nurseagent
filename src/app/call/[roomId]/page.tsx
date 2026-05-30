@@ -9,6 +9,7 @@ import {
   useParticipants,
   useDataChannel,
 } from "@livekit/components-react";
+import { Track } from "livekit-client";
 import type { Participant } from "livekit-client";
 
 // Audio wave animation component
@@ -164,11 +165,11 @@ function PatientCallUI({ onDisconnect }: { onDisconnect: () => void }) {
         console.log("[PatientCall] Microphone enabled");
         
         // Verify microphone is actually enabled
-        const micPub = localParticipant.getTrackPublication("microphone");
+        const micPub = localParticipant.getTrackPublication(Track.Source.Microphone);
         if (micPub) {
           console.log(`[PatientCall] Mic track status: muted=${micPub.isMuted}, enabled=${localParticipant.isMicrophoneEnabled}`);
           if (micPub.isMuted) {
-            await micPub.setMuted(false);
+            await micPub.unmute();
             console.log("[PatientCall] Unmuted microphone track");
           }
         }

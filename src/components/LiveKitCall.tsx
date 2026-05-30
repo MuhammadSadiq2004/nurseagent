@@ -10,8 +10,9 @@ import {
   useLocalParticipant,
   useTranscriptions,
 } from "@livekit/components-react";
-import { Track, ConnectionState, RoomEvent } from "livekit-client";
+import { Track, ConnectionState, RoomEvent, DefaultReconnectPolicy } from "livekit-client";
 import type { Participant, Room } from "livekit-client";
+import { DisconnectReason } from "@livekit/protocol";
 import type { SymptomSummary, DifferentialDiagnosis } from "@/store/patientStore";
 
 interface MedicalHistory {
@@ -155,10 +156,10 @@ function CallInterface({
     console.log("[LiveKitCall] 🎙️ Transcriptions received:", transcriptions.length, transcriptions);
     
     transcriptions.forEach((transcription) => {
-      const participantIdentity = transcription.participantIdentity || "";
+      const participantIdentity = transcription.participantInfo?.identity || "";
       const text = transcription.text || "";
-      const isFinal = transcription.isFinal !== false;
-      const segmentId = transcription.id || `${participantIdentity}-${text.substring(0, 20)}`;
+      const isFinal = true;
+      const segmentId = transcription.streamInfo?.id || `${participantIdentity}-${text.substring(0, 20)}`;
       const trackSid = (transcription as { trackSid?: string }).trackSid || "";
       
       // Skip if already processed
@@ -471,7 +472,6 @@ function CallInterface({
     console.log("[LiveKitCall] 📨 Raw data message received:", {
       topic: dataMessage.topic,
       payloadLength: dataMessage.payload?.byteLength,
-      kind: dataMessage.kind,
     });
 
     try {
@@ -1452,7 +1452,7 @@ export default function LiveKitCall({
         console.log("[LiveKitCall] Disconnected:", reason);
         // Don't immediately call onCallEnd - let reconnection logic handle it
         // Only call onCallEnd if it's an intentional disconnect
-        if (reason === "USER_REASON" || reason === "CLIENT_REQUESTED") {
+        if (reason === DisconnectReason.CLIENT_INITIATED) {
           console.log("[LiveKitCall] Intentional disconnect - ending call");
           onCallEnd();
         } else {
@@ -1466,13 +1466,8 @@ export default function LiveKitCall({
         dynacast: true,
         // Connection options for persistence
         disconnectOnPageLeave: false, // Keep connection alive when page is hidden
-        e2eeEnabled: false, // E2EE can cause connection issues, disable if not needed
-        // Reconnection settings
-        reconnectPolicy: {
-          backoff: "exponential",
-          maxReconnectAttempts: 10,
-          reconnectAttemptTimeout: 5,
-        },
+        // Reconnection settings - exponential backoff with up to 10 attempts
+        reconnectPolicy: new DefaultReconnectPolicy([1000, 2000, 4000, 8000, 10000, 10000, 10000, 10000, 10000, 10000]),
       }}
     >
       <CallInterface

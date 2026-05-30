@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Clear – AI-Powered Finance Dashboard | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a9e4a 0%, #16a34a 20%, #15803d 40%, #166534 60%, #14532d 80%, #0f4124 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Background decorative curves */
+  body::before {
+    content: '';
+    position: absolute;
+    top: -10%;
+    right: -5%;
+    width: 60%;
+    height: 80%;
+    background: radial-gradient(ellipse, rgba(74,222,128,0.18) 0%, transparent 65%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  body::after {
+    content: '';
+    position: absolute;
+    bottom: -10%;
+    left: -5%;
+    width: 50%;
+    height: 70%;
+    background: radial-gradient(ellipse, rgba(34,197,94,0.12) 0%, transparent 65%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  /* Wavy light lines on right side */
+  .bg-lines {
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 55%;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0.12;
+  }
+  .bg-lines svg { width: 100%; height: 100%; }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 1280px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+
+  /* ─── LEFT PANEL ─────────────────────────────── */
+  .left {
+    flex: 0 0 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo-icon {
+    width: 52px; height: 52px;
+    background: linear-gradient(135deg, #a7f3d0, #34d399, #059669);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    position: relative;
+    overflow: hidden;
+  }
+  .logo-icon::after {
+    content: '';
+    position: absolute;
+    top: 6px; left: 6px;
+    width: 18px; height: 18px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 50%;
+  }
+  .logo-icon svg { position: relative; z-index: 1; }
+  .logo-text {
+    font-size: 32px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+  }
+
+  .headline {
+    font-size: 56px;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+  }
+  .headline span { display: block; }
+
+  .subtext {
+    font-size: 15px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.6;
+    max-width: 280px;
+  }
+
+  .tech-stack {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .tech-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    width: 100%;
+    margin-bottom: -4px;
+  }
+  .tech-badge {
+    width: 42px; height: 42px;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: #fff;
+    backdrop-filter: blur(8px);
+  }
+  .badge-n  { background: rgba(0,0,0,0.7); }
+  .badge-sb { background: rgba(62,207,142,0.25); border-color: rgba(62,207,142,0.4); }
+  .badge-su { background: rgba(255,140,0,0.2); border-color: rgba(255,140,0,0.4); }
+  .badge-tw { background: rgba(56,189,248,0.2); border-color: rgba(56,189,248,0.4); }
+
+  /* ─── MONITOR ────────────────────────────────── */
+  .monitor-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    perspective: 1200px;
+  }
+  .monitor {
+    width: 100%;
+    max-width: 780px;
+    background: #1c1c1e;
+    border-radius: 20px 20px 8px 8px;
+    padding: 10px;
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,0.1),
+      0 40px 80px rgba(0,0,0,0.5),
+      0 20px 40px rgba(0,0,0,0.3),
+      inset 0 1px 0 rgba(255,255,255,0.12);
+    transform: rotateX(4deg) rotateY(-6deg);
+    transform-origin: center bottom;
+    transition: transform 0.4s ease;
+  }
+  .monitor:hover {
+    transform: rotateX(2deg) rotateY(-2deg);
+  }
+  .monitor-inner {
+    background: #f5f5f0;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  /* Monitor top bar */
+  .monitor-bar {
+    background: #e8e8e4;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    gap: 6px;
+    border-radius: 12px 12px 0 0;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-r { background: #ff5f57; }
+  .dot-y { background: #febc2e; }
+  .dot-g { background: #28c840; }
+  .monitor-url {
+    flex: 1;
+    text-align: center;
+    font-size: 10px;
+    color: #888;
+    background: rgba(255,255,255,0.7);
+    border-radius: 4px;
+    padding: 2px 8px;
+    margin: 0 20px;
+    font-family: monospace;
+  }
+
+  /* ─── DASHBOARD CONTENT ─────────────────────── */
+  .dashboard {
+    display: flex;
+    height: 440px;
+    font-size: 11px;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 148px;
+    background: #fafaf7;
+    border-right: 1px solid #e5e5e0;
+    padding: 14px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  .sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 8px 14px;
+    border-bottom: 1px solid #e8e8e3;
+    margin-bottom: 8px;
+  }
+  .sidebar-logo-icon {
+    width: 22px; height: 22px;
+    background: linear-gradient(135deg, #34d399, #059669);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .sidebar-logo-text { font-size: 13px; font-weight: 800; color: #1a1a1a; }
+
+  .btn-add {
+    background: #16a34a;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 10px;
+    width: 100%;
+  }
+
+  .nav-section-label {
+    font-size: 9px;
+    font-weight: 600;
+    color: #aaa;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 8px 8px 4px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 7px;
+    color: #555;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .nav-item.active {
+    background: #dcfce7;
+    color: #15803d;
+    font-weight: 600;
+  }
+  .nav-item:not(.active):hover { background: #f0f0ea; }
+  .nav-icon {
+    width: 14px; height: 14px;
+    background: currentColor;
+    border-radius: 3px;
+    opacity: 0.5;
+    flex-shrink: 0;
+  }
+  .nav-item.active .nav-icon { opacity: 1; }
+
+  /* Main */
+  .main {
+    flex: 1;
+    padding: 16px;
+    overflow-y: auto;
+    background: #f5f5f0;
+  }
+  .main-header {
+    margin-bottom: 14px;
+  }
+  .main-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #111;
+    letter-spacing: -0.3px;
+  }
+  .main-sub {
+    font-size: 10px;
+    color: #888;
+    margin-top: 1px;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 12px 14px;
+    border: 1px solid rgba(0,0,0,0.06);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    position: relative;
+    overflow: hidden;
+  }
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .card-icon {
+    width: 26px; height: 26px;
+    border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .card-icon-green { background: #dcfce7; }
+  .card-icon-blue  { background: #dbeafe; }
+  .card-icon-rose  { background: #ffe4e6; }
+  .card-icon-amber { background: #fef3c7; }
+
+  .card-arrow {
+    width: 20px; height: 20px;
+    background: #f0f0ea;
+    border-radius: 5px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px;
+    color: #888;
+    cursor: pointer;
+  }
+  .card-label {
+    font-size: 9px;
+    font-weight: 600;
+    color: #aaa;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+  }
+  .card-sublabel {
+    font-size: 10px;
+    color: #888;
+    margin-bottom: 6px;
+  }
+  .card-amount {
+    font-size: 20px;
+    font-weight: 800;
+    color: #111;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .card-amount.green { color: #16a34a; }
+  .card-amount.rose  { color: #e11d48; }
+
+  .card-meta {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .meta-chip {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 9px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .chip-green { background: #dcfce7; color: #15803d; }
+  .chip-rose  { background: #ffe4e6; color: #be123c; }
+
+  .divider-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .divider-item {
+    font-size: 9px;
+    color: #999;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .divider-item strong { color: #444; font-weight: 600; }
+
+  /* Chart card */
+  .chart-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 12px 14px;
+    border: 1px solid rgba(0,0,0,0.06);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .chart-amount {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 3px;
+  }
+  .chart-amount.green { color: #16a34a; }
+  .chart-amount.rose  { color: #e11d48; }
+  .chart-meta {
+    font-size: 9px;
+    color: #999;
+    margin-bottom: 10px;
+  }
+
+  /* Mini bar chart */
+  .bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 60px;
+    padding-bottom: 2px;
+  }
+  .bar-group {
+    display: flex;
+    gap: 1.5px;
+    align-items: flex-end;
+    flex: 1;
+  }
+  .bar {
+    flex: 1;
+    border-radius: 2px 2px 0 0;
+    min-width: 3px;
+  }
+  .bar-green { background: #4ade80; }
+  .bar-green-light { background: #bbf7d0; }
+  .bar-rose  { background: #fb7185; }
+  .bar-rose-light  { background: #fecdd3; }
+
+  .chart-x-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4px;
+  }
+  .chart-x-labels span {
+    font-size: 8px;
+    color: #bbb;
+    flex: 1;
+    text-align: center;
+  }
+  .chart-legend {
+    display: flex;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 8px;
+    color: #888;
+  }
+  .legend-dot {
+    width: 7px; height: 7px;
+    border-radius: 2px;
+  }
+
+  /* Row items at bottom */
+  .row-items {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .row-item {
+    background: #fff;
+    border-radius: 8px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid rgba(0,0,0,0.05);
+  }
+  .row-item-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .row-item-icon {
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+  }
+  .row-item-label { font-size: 10px; font-weight: 600; color: #333; }
+  .row-item-sub   { font-size: 9px; color: #aaa; }
+  .row-item-right { text-align: right; }
+  .row-item-amount { font-size: 11px; font-weight: 700; color: #16a34a; }
+  .row-item-amount.zero { color: #aaa; }
+
+  /* Monitor stand */
+  .stand-neck {
+    width: 80px;
+    height: 22px;
+    background: linear-gradient(to bottom, #2a2a2c, #1c1c1e);
+    margin: 0 auto;
+    clip-path: polygon(15% 0%, 85% 0%, 100% 100%, 0% 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+  .stand-base {
+    width: 220px;
+    height: 14px;
+    background: linear-gradient(to bottom, #252527, #1a1a1c);
+    border-radius: 6px;
+    margin: 0 auto;
+    box-shadow:
+      0 4px 12px rgba(0,0,0,0.4),
+      inset 0 1px 0 rgba(255,255,255,0.07);
+  }
+
+  /* ─── RESPONSIVE ─────────────────────────────── */
+  @media (max-width: 900px) {
+    .wrapper { flex-direction: column; align-items: center; }
+    .left { flex: none; width: 100%; max-width: 500px; text-align: center; align-items: center; }
+    .monitor { transform: none; }
+    .monitor:hover { transform: none; }
+    .headline { font-size: 40px; }
+  }
+  @media (max-width: 600px) {
+    .headline { font-size: 32px; }
+    .dashboard { height: auto; flex-direction: column; }
+    .sidebar { width: 100%; height: auto; flex-direction: row; flex-wrap: wrap; }
+  }
+
+  /* Scrollbar */
+  .main::-webkit-scrollbar { width: 4px; }
+  .main::-webkit-scrollbar-track { background: transparent; }
+  .main::-webkit-scrollbar-thumb { background: #ddd; border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<!-- Background wavy lines -->
+<div class="bg-lines">
+  <svg viewBox="0 0 600 900" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M-50 200 Q150 150 300 250 T650 200" stroke="white" stroke-width="1.5" fill="none"/>
+    <path d="M-50 300 Q200 220 400 350 T700 280" stroke="white" stroke-width="1" fill="none"/>
+    <path d="M-50 420 Q180 360 350 450 T720 400" stroke="white" stroke-width="1.5" fill="none"/>
+    <path d="M-50 540 Q160 470 320 560 T680 510" stroke="white" stroke-width="1" fill="none"/>
+    <path d="M-50 660 Q220 580 400 670 T750 620" stroke="white" stroke-width="1.5" fill="none"/>
+    <path d="M100 100 Q350 50 500 180 T900 120" stroke="white" stroke-width="0.8" fill="none"/>
+    <path d="M50 780 Q300 700 500 800 T900 740" stroke="white" stroke-width="1" fill="none"/>
+    <ellipse cx="480" cy="200" rx="180" ry="100" stroke="white" stroke-width="0.6" fill="none" opacity="0.5"/>
+    <ellipse cx="550" cy="650" rx="140" ry="80" stroke="white" stroke-width="0.6" fill="none" opacity="0.4"/>
+  </svg>
+</div>
+
+<div class="wrapper">
+
+  <!-- LEFT PANEL -->
+  <div class="left">
+    <!-- Logo -->
+    <div class="logo">
+      <div class="logo-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <circle cx="14" cy="14" r="10" fill="rgba(255,255,255,0.9)"/>
+          <path d="M14 8 C10.7 8 8 10.7 8 14 C8 17.3 10.7 20 14 20 C16.2 20 18.1 18.8 19.2 17H16.5C15.7 17.6 14.9 18 14 18 C11.8 18 10 16.2 10 14 C10 11.8 11.8 10 14 10 C14.9 10 15.7 10.4 16.5 11H19.2C18.1 9.2 16.2 8 14 8Z" fill="#16a34a"/>
+        </svg>
+      </div>
+      <span class="logo-text">Clear</span>
+    </div>
+
+    <!-- Headline -->
+    <div class="headline">
+      <span>AI-Powered</span>
+      <span>Finance</span>
+      <span>Dashboard</span>
+    </div>
+
+    <!-- Subtext -->
+    <p class="subtext">
+      A modern personal finance tracker with AI-assisted insights, recurring income/expense analysis, and real-time loan tracking. Built with Next.js, Supabase, and Tailwind CSS.
+    </p>
+
+    <!-- Tech stack -->
+    <div class="tech-stack">
+      <span class="tech-label">Built with</span>
+      <!-- Next.js -->
+      <div class="tech-badge badge-n" title="Next.js">
+        <svg width="22" height="22" viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="50" fill="black"/>
+          <path d="M66.5 72.5L39.5 37H32V63.5H37.5V44.5L62 77.5C63.5 76.5 65 74.5 66.5 72.5Z" fill="white"/>
+          <rect x="62" y="37" width="5.5" height="26.5" fill="white"/>
+        </svg>
+      </div>
+      <!-- Supabase -->
+      <div class="tech-badge badge-sb" title="Supabase">
+        <svg width="22" height="22" viewBox="0 0 100 100" fill="none">
+          <path d="M55 10L15 60H52V90L88 40H52V10H55Z" fill="#3ECF8E"/>
+        </svg>
+      </div>
+      <!-- Prisma / some DB -->
+      <div class="tech-badge badge-su" title="Supabase DB">
+        <svg width="22" height="22" viewBox="0 0 100 100" fill="none">
+          <rect x="25" y="15" width="50" height="70" rx="8" fill="none" stroke="#ff9500" stroke-width="7"/>
+          <line x1="25" y1="38" x2="75" y2="38" stroke="#ff9500" stroke-width="6"/>
+          <line x1="25" y1="58" x2="75" y2="58" stroke="#ff9500" stroke-width="6"/>
+          <circle cx="40" cy="27" r="4" fill="#ff9500"/>
+          <circle cx="55" cy="27" r="4" fill="#ff9500"/>
+        </svg>
+      </div>
+      <!-- Tailwind -->
+      <div class="tech-badge badge-tw" title="Tailwind CSS">
+        <svg width="24" height="16" viewBox="0 0 54 33" fill="none">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M27 0C19.8 0 15.3 3.6 13.5 10.8C16.2 7.2 19.35 5.85 22.95 6.75C25.004 7.263 26.472 8.754 28.097 10.403C30.744 13.09 33.808 16.2 40.5 16.2C47.7 16.2 52.2 12.6 54 5.4C51.3 9 48.15 10.35 44.55 9.45C42.496 8.937 41.028 7.446 39.403 5.797C36.756 3.11 33.692 0 27 0ZM13.5 16.2C6.3 16.2 1.8 19.8 0 27C2.7 23.4 5.85 22.05 9.45 22.95C11.504 23.464 12.972 24.954 14.597 26.603C17.244 29.29 20.308 32.4 27 32.4C34.2 32.4 38.7 28.8 40.5 21.6C37.8 25.2 34.65 26.55 31.05 25.65C28.996 25.137 27.528 23.646 25.903 21.997C23.256 19.31 20.192 16.2 13.5 16.2Z" fill="#38bdf8"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- MONITOR -->
+  <div class="monitor-wrap">
+    <div class="monitor">
+      <div class="monitor-inner">
+        <!-- Browser bar -->
+        <div class="monitor-bar">
+          <div class="dot dot-r"></div>
+          <div class="dot dot-y"></div>
+          <div class="dot dot-g"></div>
+          <div class="monitor-url">clear-ruby.vercel.app</div>
+        </div>
+
+        <!-- Dashboard -->
+        <div class="dashboard">
+
+          <!-- Sidebar -->
+          <div class="sidebar">
+            <div class="sidebar-logo">
+              <div class="sidebar-logo-icon">
+                <svg width="12" height="12" viewBox="0 0 28 28" fill="none">
+                  <circle cx="14" cy="14" r="10" fill="rgba(255,255,255,0.9)"/>
+                  <path d="M14 8C10.7 8 8 10.7 8 14C8 17.3 10.7 20 14 20C16.2 20 18.1 18.8 19.2 17H16.5C15.7 17.6 14.9 18 14 18C11.8 18 10 16.2 10 14C10 11.8 11.8 10 14 10C14.9 10 15.7 10.4 16.5 11H19.2C18.1 9.2 16.2 8 14 8Z" fill="white"/>
+                </svg>
+              </div>
+              <span class="sidebar-logo-text">Clear</span>
+            </div>
+
+            <button class="btn-add">
+              <span>+</span> Add New
+            </button>
+
+            <div class="nav-item active">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              Summary
+            </div>
+            <div class="nav-item">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              This Month
+            </div>
+            <div class="nav-item">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              Future
+            </div>
+            <div class="nav-item">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 2H7a2 2 0 00-2 2v16a2 2 0 002 2h10a2 2 0 002-2V4a2 2 0 00-2-2z"/><path d="M9 12h6M9 8h6M9 16h4"/></svg>
+              Recurring
+            </div>
+            <div class="nav-item">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14H11v-6h2v6zm0-8H11V6h2v2z"/></svg>
+              Loans
+            </div>
+
+            <div class="nav-section-label" style="margin-top:8px;">Account</div>
+            <div class="nav-item">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Profile
+            </div>
+            <div class="nav-item">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+              Settings
+            </div>
+          </div>
+
+          <!-- Main Content -->
+          <div class="main">
+            <div class="main-header">
+              <div class="main-title">Summary</div>
+              <div class="main-sub">Your financial overview at a glance</div>
+            </div>
+
+            <!-- Top row: 2 cards -->
+            <div class="cards-grid">
+              <!-- This Month -->
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-icon card-icon-green">📅</div>
+                  <div class="card-arrow">→</div>
+                </div>
+                <div class="card-label">This Month</div>
+                <div class="card-sublabel">Remaining Balance</div>
+                <div class="card-amount green">PKR 5,100</div>
+                <div class="card-meta">
+                  <div class="meta-chip chip-green">↑ PKR 15,500</div>
+                  <div class="meta-chip chip-rose">↓ PKR 144,200</div>
+                </div>
+              </div>
+
+              <!-- Loans -->
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-icon card-icon-blue">🛡️</div>
+                  <div class="card-arrow">→</div>
+                </div>
+                <div class="card-label">Loans</div>
+                <div class="card-sublabel">Active Items</div>
+                <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:4px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="font-size:10px;color:#888;">Owed to me</span>
+                    <span style="font-size:11px;font-weight:700;color:#16a34a;">PKR 0</span>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="font-size:10px;color:#888;">I owe</span>
+                    <span style="font-size:11px;font-weight:700;color:#e11d48;">PKR 40,500</span>
+                  </div>
+                </div>
+                <div style="font-size:9px;color:#bbb;">4 active items</div>
+              </div>
+            </div>
+
+            <!-- Charts row -->
+            <div class="cards-grid">
+              <!-- Recurring Income -->
+              <div class="chart-card">
+                <div class="card-header">
+                  <div class="card-icon card-icon-green">📈</div>
+                  <div class="card-arrow">→</div>
+                </div>
+                <div class="card-label">Recurring Income</div>
+                <div class="card-sublabel">Monthly recurring</div>
+                <div class="chart-amount green">PKR 100,000</div>
+                <div class="chart-meta">1 active items</div>
+                <div class="bar-chart">
+                  <!-- J F M A M J J A S O N D -->
+                  <div class="bar-group"><div class="bar bar-green" style="height:35px"></div><div class="bar bar-green-light" style="height:20px"></div></div>
+                  <div class="bar-group"><div class="bar bar-green" style="height:28px"></div><div class="bar bar-green-light" style="height:16px"></div></div>
+                  <div class="bar-group"><div class="bar bar-green" style="height:42px"></div><div class="bar bar-green-light" style="height:25px"></div></div>
+                  <div class="bar-group"><div class="bar bar-green" style="height:50px"></div><div class="bar bar-green-light" style="height:30px"></div></div>
+                  <div class="bar-group"><div class="bar bar-green" style="height:38px"></div><div class="bar bar-green-light" style="height:22px"></div></div>
+                  <div class="bar-group"><div class="bar bar-green" style="height:44px"></div><div class="bar bar-green-light" style="height:28px"></div></div>
+                  <div class="bar-group"><div class="bar bar-green" style="height:32px"></div><div class="bar bar-green-light" style="height:18px"></div></div>
+                  <div class="bar-group"><div class="bar bar-green" style="height:55px"></div><div class="bar bar-green-light" style="height:35px"></div></div>
+                  <div class="bar-group"><div class="bar bar-green" style="height:48px"></div><div class="bar bar-green-light" style="height:28px"></div></div>
+                  <div class="bar-group"><div class="bar bar-green" style="height:60px"></div><div class="bar bar-green-light" style="height:38px"></div></div>
+                  <div class="bar-group"><div class="bar bar-green" style="height:45px"></div><div class="bar bar-green-light" style="height:26px"></div></div>
+                  <div class="bar-group"><div class="bar bar-green" style="height:52px"></div><div class="bar bar-green-light" style="height:32px"></div></div>
+                </div>
+                <div class="chart-x-labels">
+                  <span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span>
+                  <span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span>
+                </div>
+                <div class="chart-legend">
+                  <div class="legend-item"><div class="legend-dot" style="background:#4ade80"></div> Toss</div>
+                  <div class="legend-item"><div class="legend-dot" style="background:#bbf7d0"></div> Users</div>
+                </div>
+              </div>
+
+              <!-- Recurring Expenses -->
+              <div class="chart-card">
+                <div class="card-header">
+                  <div class="card-icon card-icon-rose">📉</div>
+                  <div class="card-arrow">→</div>
+                </div>
+                <div class="card-label">Recurring Expenses</div>
+                <div class="card-sublabel">Monthly recurring</div>
+                <div class="chart-amount rose">PKR 70,500</div>
+                <div class="chart-meta">7 active items</div>
+                <div class="bar-chart">
+                  <div class="bar-group"><div class="bar bar-rose" style="height:30px"></div><div class="bar bar-rose-light" style="height:18px"></div></div>
+                  <div class="bar-group"><div class="bar bar-rose" style="height:45px"></div><div class="bar bar-rose-light" style="height:28px"></div></div>
+                  <div class="bar-group"><div class="bar bar-rose" style="height:38px"></div><div class="bar bar-rose-light" style="height:22px"></div></div>
+                  <div class="bar-group"><div class="bar bar-rose" style="height:55px"></div><div class="bar bar-rose-light" style="height:35px"></div></div>
+                  <div class="bar-group"><div class="bar bar-rose" style="height:48px"></div><div class="bar bar-rose-light" style="height:28px"></div></div>
+                  <div class="bar-group"><div class="bar bar-rose" style="height:40px"></div><div class="bar bar-rose-light" style="height:24px"></div></div>
+                  <div class="bar-group"><div class="bar bar-rose" style="height:52px"></div><div class="bar bar-rose-light" style="height:32px"></div></div>
+                  <div class="bar-group"><div class="bar bar-rose" style="height:35px"></div><div class="bar bar-rose-light" style="height:20px"></div></div>
+                  <div class="bar-group"><div class="bar bar-rose" style="height:60px"></div><div class="bar bar-rose-light" style="height:38px"></div></div>
+                  <div class="bar-group"><div class="bar bar-rose" style="height:42px"></div><div class="bar bar-rose-light" style="height:25px"></div></div>
+                  <div class="bar-group"><div class="bar bar-rose" style="height:50px"></div><div class="bar bar-rose-light" style="height:30px"></div></div>
+                  <div class="bar-group"><div class="bar bar-rose" style="height:36px"></div><div class="bar bar-rose-light" style="height:22px"></div></div>
+                </div>
+                <div class="chart-x-labels">
+                  <span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span>
+                  <span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span>
+                </div>
+                <div class="chart-legend">
+                  <div class="legend-item"><div class="legend-dot" style="background:#fb7185"></div> Monthly</div>
+                  <div class="legend-item"><div class="legend-dot" style="background:#fecdd3"></div> Expenses</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom rows -->
+            <div class="row-items">
+              <div class="row-item">
+                <div class="row-item-left">
+                  <div class="row-item-icon card-icon-green">📅</div>
+                  <div>
+                    <div class="row-item-label">This Month</div>
+                    <div class="row-item-sub">Active send</div>
+                  </div>
+                </div>
+                <div class="row-item-right">
+                  <div class="row-item-amount zero">PKR 0</div>
+                  <div style="font-size:9px;color:#16a34a;font-weight:600;">PKR 55,100</div>
+                </div>
+              </div>
+              <div class="row-item">
+                <div class="row-item-left">
+                  <div class="row-item-icon card-icon-blue">🛡️</div>
+                  <div>
+                    <div class="row-item-label">Owed to me</div>
+                    <div class="row-item-sub">Laqat</div>
+                  </div>
+                </div>
+                <div class="row-item-right">
+                  <div class="row-item-amount zero">PKR 0</div>
+                  <div style="font-size:9px;color:#e11d48;font-weight:600;">PKR 28,000</div>
+                </div>
+              </div>
+              <div class="row-item">
+                <div class="row-item-left">
+                  <div class="row-item-icon card-icon-green">📈</div>
+                  <div>
+                    <div class="row-item-label">Recurring Income</div>
+                    <div class="row-item-sub">Monthy recurring</div>
+                  </div>
+                </div>
+                <div class="row-item-right">
+                  <div class="row-item-amount zero">PKR 0</div>
+                  <div style="font-size:9px;color:#16a34a;font-weight:600;">PKR 70,500</div>
+                </div>
+              </div>
+              <div class="row-item">
+                <div class="row-item-left">
+                  <div class="row-item-icon card-icon-rose">📉</div>
+                  <div>
+                    <div class="row-item-label">Recurring Expenses</div>
+                    <div class="row-item-sub">Monthy recurring</div>
+                  </div>
+                </div>
+                <div class="row-item-right">
+                  <div class="row-item-amount zero">PKR 0</div>
+                  <div style="font-size:9px;color:#e11d48;font-weight:600;">PKR 70,500</div>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /main -->
+        </div><!-- /dashboard -->
+      </div><!-- /monitor-inner -->
+    </div><!-- /monitor -->
+
+    <!-- Stand -->
+    <div class="stand-neck"></div>
+    <div class="stand-base"></div>
+  </div><!-- /monitor-wrap -->
+
+</div><!-- /wrapper -->
+
+</body>
+</html>
