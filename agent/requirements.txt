@@ -1,0 +1,11 @@
+# LiveKit Agents v1.3 with plugins
+livekit-agents[silero,turn-detector]~=1.3
+livekit-plugins-openai~=1.3
+livekit-plugins-noise-cancellation~=0.2
+
+# Environment variables
+python-dotenv
+
+# HTTP client for Claude API
+httpx
+

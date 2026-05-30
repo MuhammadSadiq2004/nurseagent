@@ -1,0 +1,14 @@
+[
+  {
+    "id": "session-1769781283746-lni6tbxhl",
+    "timestamp": 1769781394595,
+    "title": "See agent.py and I do not know why transcription is not work",
+    "messageCount": 38,
+    "mode": "agent",
+    "provider": "claude",
+    "model": "claude-sonnet-4-5",
+    "toolCalls": 18,
+    "toolResults": 18,
+    "duration": 0
+  }
+]
